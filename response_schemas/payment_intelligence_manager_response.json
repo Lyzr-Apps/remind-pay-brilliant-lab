@@ -1,0 +1,108 @@
+{
+  "agent_name": "Payment Intelligence Manager",
+  "agent_id": "69859a00e7c5cfd5352dad9a",
+  "agent_purpose": "payment_reminder_orchestration",
+  "description": "Orchestrates complete payment reminder campaigns by coordinating risk analysis, message personalization, and delivery optimization",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "campaign_id": "string",
+      "customer_id": "string",
+      "risk_analysis": {
+        "risk_score": "string",
+        "follow_up_priority": "string",
+        "payment_likelihood": "string"
+      },
+      "personalized_message": {
+        "whatsapp_message": "string",
+        "email_message": "string",
+        "subject": "string",
+        "tone": "string"
+      },
+      "delivery_plan": {
+        "optimal_send_time": "string",
+        "recommended_channels": [
+          "string"
+        ],
+        "send_immediately": "boolean"
+      },
+      "execution_status": {
+        "whatsapp_sent": "boolean",
+        "email_sent": "boolean",
+        "delivery_timestamp": "string",
+        "tracking_enabled": "boolean"
+      },
+      "aggregated_insights": {
+        "key_recommendations": [
+          "string"
+        ],
+        "next_follow_up": "string",
+        "escalation_needed": "boolean"
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "sub_agents_consulted": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "campaign_id": "PMT20240612-0001",
+      "customer_id": "CUST12345",
+      "risk_analysis": {
+        "risk_score": "High",
+        "follow_up_priority": "Immediate",
+        "payment_likelihood": "37%"
+      },
+      "personalized_message": {
+        "whatsapp_message": "Hi John, this is a reminder that your invoice #INV-5467 is overdue. Please make your payment as soon as possible to avoid any service disruption. Thank you for your prompt attention.",
+        "email_message": "Dear John,\n\nWe noticed that your invoice #INV-5467 (amount: $1,250) due on 2024-06-10 remains unpaid. Kindly submit your payment at your earliest convenience to prevent any late fees or service issues. If you have already made the payment, please disregard this message or reply with confirmation.\n\nThank you for your cooperation.\n\nBest regards,\nPayment Team",
+        "subject": "Urgent: Overdue Invoice #INV-5467 - Immediate Action Required",
+        "tone": "Urgent but respectful"
+      },
+      "delivery_plan": {
+        "optimal_send_time": "2024-06-12T14:30:00Z",
+        "recommended_channels": [
+          "WhatsApp",
+          "Gmail"
+        ],
+        "send_immediately": true
+      },
+      "execution_status": {
+        "whatsapp_sent": true,
+        "email_sent": true,
+        "delivery_timestamp": "2024-06-12T14:31:10Z",
+        "tracking_enabled": true
+      },
+      "aggregated_insights": {
+        "key_recommendations": [
+          "Escalate follow-up if payment not received within 2 days",
+          "Maintain urgent but courteous tone",
+          "Enable real-time tracking on message engagement"
+        ],
+        "next_follow_up": "2024-06-14T10:00:00Z",
+        "escalation_needed": false
+      }
+    },
+    "metadata": {
+      "agent_name": "Payment Intelligence Manager",
+      "timestamp": "2024-06-12T14:31:12Z",
+      "sub_agents_consulted": [
+        "Payment Risk Analyzer",
+        "Message Personalization Agent",
+        "Send-Time Optimizer"
+      ]
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T07:39:49.961276",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "raw_text": "Agent stuck in recursion, aborting"
+  },
+  "test_passed": false
+}

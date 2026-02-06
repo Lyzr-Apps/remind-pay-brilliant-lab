@@ -1,0 +1,384 @@
+{
+  "agent_name": "Collection Insights Agent",
+  "agent_id": "69859a4d7551cb7920ffe93c",
+  "agent_purpose": "collection_analytics",
+  "description": "Analyzes collection performance data and generates insights with actionable recommendations for optimization",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "report_id": "string",
+      "reporting_period": {
+        "start_date": "string",
+        "end_date": "string",
+        "report_type": "string"
+      },
+      "performance_summary": {
+        "total_reminders_sent": "number",
+        "total_payments_received": "number",
+        "collection_rate_percentage": "number",
+        "total_amount_collected": "null",
+        "average_days_to_payment": "number",
+        "period_over_period_change": "string"
+      },
+      "channel_performance": {
+        "email": {
+          "sent": "null",
+          "opened": "null",
+          "responded": "null",
+          "payments": "null",
+          "conversion_rate": "string"
+        },
+        "whatsapp": {
+          "sent": "null",
+          "opened": "null",
+          "responded": "null",
+          "payments": "null",
+          "conversion_rate": "string"
+        }
+      },
+      "risk_analysis": {
+        "high_risk_conversion": "string",
+        "medium_risk_conversion": "string",
+        "low_risk_conversion": "string",
+        "risk_prediction_accuracy": "string"
+      },
+      "key_insights": [
+        {
+          "insight_category": "string",
+          "finding": "string",
+          "impact": "string",
+          "data_points": [
+            "string"
+          ]
+        }
+      ],
+      "actionable_recommendations": [
+        {
+          "recommendation_id": "string",
+          "priority": "string",
+          "category": "string",
+          "recommendation": "string",
+          "expected_impact": "string",
+          "implementation_effort": "string",
+          "estimated_roi": "string"
+        }
+      ],
+      "trends_identified": {
+        "positive_trends": [
+          "string"
+        ],
+        "negative_trends": [
+          "string"
+        ],
+        "emerging_patterns": [
+          "string"
+        ]
+      },
+      "process_optimization_opportunities": [
+        "string"
+      ],
+      "next_period_forecast": {
+        "predicted_collection_rate": "string",
+        "confidence_level": "string",
+        "key_assumptions": [
+          "string"
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "data_sources_analyzed": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "report_id": "weekly-2024-07-07",
+      "reporting_period": {
+        "start_date": "2024-07-01",
+        "end_date": "2024-07-07",
+        "report_type": "weekly"
+      },
+      "performance_summary": {
+        "total_reminders_sent": 25,
+        "total_payments_received": 18,
+        "collection_rate_percentage": 72,
+        "total_amount_collected": null,
+        "average_days_to_payment": 3.5,
+        "period_over_period_change": "N/A"
+      },
+      "channel_performance": {
+        "email": {
+          "sent": null,
+          "opened": null,
+          "responded": null,
+          "payments": null,
+          "conversion_rate": "N/A"
+        },
+        "whatsapp": {
+          "sent": null,
+          "opened": null,
+          "responded": null,
+          "payments": null,
+          "conversion_rate": "N/A"
+        }
+      },
+      "risk_analysis": {
+        "high_risk_conversion": "N/A",
+        "medium_risk_conversion": "N/A",
+        "low_risk_conversion": "N/A",
+        "risk_prediction_accuracy": "N/A"
+      },
+      "key_insights": [
+        {
+          "insight_category": "Collection Rate",
+          "finding": "A strong collection rate of 72% was achieved from this week's reminders.",
+          "impact": "high",
+          "data_points": [
+            "25 reminders sent",
+            "18 payments received"
+          ]
+        },
+        {
+          "insight_category": "Message Effectiveness",
+          "finding": "The 'Friendly tone' template drove the highest response rate at 80%, outperforming other templates.",
+          "impact": "high",
+          "data_points": [
+            "Friendly tone template",
+            "80% response rate"
+          ]
+        },
+        {
+          "insight_category": "Timing Optimization",
+          "finding": "Friday was the weakest performing day for reminders, with just a 45% open rate.",
+          "impact": "medium",
+          "data_points": [
+            "Friday open rate: 45%"
+          ]
+        },
+        {
+          "insight_category": "Payment Speed",
+          "finding": "Average days to payment after a reminder was relatively fast at 3.5 days.",
+          "impact": "medium",
+          "data_points": [
+            "Average days to payment: 3.5"
+          ]
+        }
+      ],
+      "actionable_recommendations": [
+        {
+          "recommendation_id": "rec1",
+          "priority": "high",
+          "category": "messaging",
+          "recommendation": "Expand use of the Friendly tone template to all reminders to capitalize on higher response rates.",
+          "expected_impact": "Increase in response and payment rates.",
+          "implementation_effort": "low",
+          "estimated_roi": "10-15% improvement in open and collection rates."
+        },
+        {
+          "recommendation_id": "rec2",
+          "priority": "medium",
+          "category": "timing",
+          "recommendation": "Avoid sending reminders on Fridays, shifting volume to higher-performing days.",
+          "expected_impact": "Boost open and response rates for reminders.",
+          "implementation_effort": "low",
+          "estimated_roi": "5-7% improvement in open rates."
+        },
+        {
+          "recommendation_id": "rec3",
+          "priority": "medium",
+          "category": "process",
+          "recommendation": "A/B test additional message tones and timing combinations to further refine optimal strategies.",
+          "expected_impact": "Gain granular insights for ongoing optimization.",
+          "implementation_effort": "medium",
+          "estimated_roi": "Incremental improvement, baseline dependent."
+        }
+      ],
+      "trends_identified": {
+        "positive_trends": [
+          "High collection rate (72%) sustained through effective messaging.",
+          "Friendly tone consistently outperforms other templates."
+        ],
+        "negative_trends": [
+          "Fridays have significantly lower open rates for reminders."
+        ],
+        "emerging_patterns": [
+          "Response rate correlates strongly with message tone.",
+          "Payment speed remains steady post-reminder."
+        ]
+      },
+      "process_optimization_opportunities": [
+        "Standardize Friendly tone messaging across reminder workflows.",
+        "Implement dynamic scheduling to skip low-performing days like Friday.",
+        "Continue tracking payment speed to assess impact of ongoing optimizations."
+      ],
+      "next_period_forecast": {
+        "predicted_collection_rate": "74-78%",
+        "confidence_level": "75%",
+        "key_assumptions": [
+          "Continued use of high-performing message templates.",
+          "Avoidance of lower-performing send days (Fridays).",
+          "Similar customer mix and reminder volume."
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "Collection Insights Agent",
+      "timestamp": "2024-07-07T12:00:00Z",
+      "data_sources_analyzed": [
+        "Weekly Reminder Log",
+        "Message Template Performance",
+        "Open/Response Tracking"
+      ]
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T07:41:05.483416",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "report_id": "weekly-2024-07-07",
+      "reporting_period": {
+        "start_date": "2024-07-01",
+        "end_date": "2024-07-07",
+        "report_type": "weekly"
+      },
+      "performance_summary": {
+        "total_reminders_sent": 25,
+        "total_payments_received": 18,
+        "collection_rate_percentage": 72,
+        "total_amount_collected": null,
+        "average_days_to_payment": 3.5,
+        "period_over_period_change": "N/A"
+      },
+      "channel_performance": {
+        "email": {
+          "sent": null,
+          "opened": null,
+          "responded": null,
+          "payments": null,
+          "conversion_rate": "N/A"
+        },
+        "whatsapp": {
+          "sent": null,
+          "opened": null,
+          "responded": null,
+          "payments": null,
+          "conversion_rate": "N/A"
+        }
+      },
+      "risk_analysis": {
+        "high_risk_conversion": "N/A",
+        "medium_risk_conversion": "N/A",
+        "low_risk_conversion": "N/A",
+        "risk_prediction_accuracy": "N/A"
+      },
+      "key_insights": [
+        {
+          "insight_category": "Collection Rate",
+          "finding": "A strong collection rate of 72% was achieved from this week's reminders.",
+          "impact": "high",
+          "data_points": [
+            "25 reminders sent",
+            "18 payments received"
+          ]
+        },
+        {
+          "insight_category": "Message Effectiveness",
+          "finding": "The 'Friendly tone' template drove the highest response rate at 80%, outperforming other templates.",
+          "impact": "high",
+          "data_points": [
+            "Friendly tone template",
+            "80% response rate"
+          ]
+        },
+        {
+          "insight_category": "Timing Optimization",
+          "finding": "Friday was the weakest performing day for reminders, with just a 45% open rate.",
+          "impact": "medium",
+          "data_points": [
+            "Friday open rate: 45%"
+          ]
+        },
+        {
+          "insight_category": "Payment Speed",
+          "finding": "Average days to payment after a reminder was relatively fast at 3.5 days.",
+          "impact": "medium",
+          "data_points": [
+            "Average days to payment: 3.5"
+          ]
+        }
+      ],
+      "actionable_recommendations": [
+        {
+          "recommendation_id": "rec1",
+          "priority": "high",
+          "category": "messaging",
+          "recommendation": "Expand use of the Friendly tone template to all reminders to capitalize on higher response rates.",
+          "expected_impact": "Increase in response and payment rates.",
+          "implementation_effort": "low",
+          "estimated_roi": "10-15% improvement in open and collection rates."
+        },
+        {
+          "recommendation_id": "rec2",
+          "priority": "medium",
+          "category": "timing",
+          "recommendation": "Avoid sending reminders on Fridays, shifting volume to higher-performing days.",
+          "expected_impact": "Boost open and response rates for reminders.",
+          "implementation_effort": "low",
+          "estimated_roi": "5-7% improvement in open rates."
+        },
+        {
+          "recommendation_id": "rec3",
+          "priority": "medium",
+          "category": "process",
+          "recommendation": "A/B test additional message tones and timing combinations to further refine optimal strategies.",
+          "expected_impact": "Gain granular insights for ongoing optimization.",
+          "implementation_effort": "medium",
+          "estimated_roi": "Incremental improvement, baseline dependent."
+        }
+      ],
+      "trends_identified": {
+        "positive_trends": [
+          "High collection rate (72%) sustained through effective messaging.",
+          "Friendly tone consistently outperforms other templates."
+        ],
+        "negative_trends": [
+          "Fridays have significantly lower open rates for reminders."
+        ],
+        "emerging_patterns": [
+          "Response rate correlates strongly with message tone.",
+          "Payment speed remains steady post-reminder."
+        ]
+      },
+      "process_optimization_opportunities": [
+        "Standardize Friendly tone messaging across reminder workflows.",
+        "Implement dynamic scheduling to skip low-performing days like Friday.",
+        "Continue tracking payment speed to assess impact of ongoing optimizations."
+      ],
+      "next_period_forecast": {
+        "predicted_collection_rate": "74-78%",
+        "confidence_level": "75%",
+        "key_assumptions": [
+          "Continued use of high-performing message templates.",
+          "Avoidance of lower-performing send days (Fridays).",
+          "Similar customer mix and reminder volume."
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "Collection Insights Agent",
+      "timestamp": "2024-07-07T12:00:00Z",
+      "data_sources_analyzed": [
+        "Weekly Reminder Log",
+        "Message Template Performance",
+        "Open/Response Tracking"
+      ]
+    }
+  },
+  "test_passed": true
+}

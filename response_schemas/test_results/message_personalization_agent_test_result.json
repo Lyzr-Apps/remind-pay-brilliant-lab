@@ -1,0 +1,40 @@
+{
+  "agent_name": "Message Personalization Agent",
+  "agent_id": "698599b976d4fd436bf4b73d",
+  "test_message": "Generate personalized reminder for: Customer XYZ Ltd, Invoice $2,500 overdue 45 days, Risk Score: High, Previous interactions: Requested payment plan last month, Relationship: 2-year customer",
+  "expected_purpose": "Generates personalized reminder messages",
+  "timestamp": "2026-02-06T07:40:18.445370",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "customer_id": "XYZ Ltd",
+      "message_subject": "Urgent: Immediate Action Required on Overdue Invoice #45 - Payment Options Available",
+      "message_body": "Dear XYZ Ltd Team,\n\nWe value our 2-year partnership and want to continue supporting your business success. However, we must urgently bring to your attention that Invoice #45 remains outstanding in the amount of $2,500 and is now 45 days overdue.\n\nWe appreciate that you reached out last month to discuss payment plan options and understand there may be challenges impacting timely payment. To prevent further escalation\u2014including potential service interruptions or additional late fees\u2014we urge you to take immediate action to resolve this matter.\n\nYou may settle the balance in full using the payment link below, or reply to this message to finalize a payment plan suited to your needs. Our support team is available to assist you with any questions or concerns.\n\nPayment link: [Insert payment link]\nSupport contact: support@company.com | (555) 123-4567\n\nThank you for your prompt attention to this urgent matter.\n\nBest regards,\nYour Account Team",
+      "whatsapp_message": "Hi XYZ Ltd, this is an urgent reminder that Invoice #45 for $2,500 is 45 days overdue. We value our 2-year relationship and understand you asked about payment plans last month. To avoid service interruptions or fees, please pay now via [link] or reply to discuss flexible options. Need help? Contact support@company.com or call (555) 123-4567. Thank you for acting quickly.",
+      "email_message": "<p>Dear XYZ Ltd Team,</p><p>We value our 2-year partnership and want to continue supporting your business success. However, we must urgently bring to your attention that Invoice #45 remains outstanding in the amount of <strong>$2,500</strong> and is now <strong>45 days overdue</strong>.</p><p>We appreciate that you reached out last month to discuss payment plan options and understand there may be challenges impacting timely payment. To prevent further escalation\u2014including potential service interruptions or additional late fees\u2014we urge you to take immediate action to resolve this matter.</p><ul><li><strong>Pay in full online:</strong> <a href=\"[Insert payment link]\">Click here to pay now</a></li><li><strong>Request a payment plan:</strong> Reply to this email or contact support to discuss flexible arrangements</li></ul><p>Support: <a href=\"mailto:support@company.com\">support@company.com</a> | (555) 123-4567</p><p>Thank you for your prompt attention to this urgent matter.</p><p>Best regards,<br>Your Account Team</p>",
+      "tone": "urgent",
+      "recommended_channel": "both",
+      "cta_primary": "Settle the balance in full via the provided payment link immediately",
+      "cta_secondary": "Contact our team to finalize a payment plan that suits your situation",
+      "personalization_elements": [
+        "Customer name (XYZ Ltd)",
+        "Invoice number (#45)",
+        "Invoice amount ($2,500)",
+        "Overdue duration (45 days)",
+        "Reference to 2-year relationship",
+        "Acknowledgment of prior payment plan request",
+        "Multiple payment options",
+        "Support contact information"
+      ],
+      "special_offer_included": true,
+      "offer_details": "Flexible payment plan available upon request"
+    },
+    "metadata": {
+      "agent_name": "Message Personalization Agent",
+      "timestamp": "2024-06-08T16:42:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"customer_id\": \"XYZ Ltd\",\n    \"message_subject\": \"Urgent: Immediate Action Required on Overdue Invoice #45 - Payment Options Available\",\n    \"message_body\": \"Dear XYZ Ltd Team,\\n\\nWe value our 2-year partnership and want to continue supporting your business success. However, we must urgently bring to your attention that Invoice #45 remains outstanding in the amount of $2,500 and is now 45 days overdue.\\n\\nWe appreciate that you reached out last month to discuss payment plan options and understand there may be challenges impacting timely payment. To prevent further escalation\u2014including potential service interruptions or additional late fees\u2014we urge you to take immediate action to resolve this matter.\\n\\nYou may settle the balance in full using the payment link below, or reply to this message to finalize a payment plan suited to your needs. Our support team is available to assist you with any questions or concerns.\\n\\nPayment link: [Insert payment link]\\nSupport contact: support@company.com | (555) 123-4567\\n\\nThank you for your prompt attention to this urgent matter.\\n\\nBest regards,\\nYour Account Team\",\n    \"whatsapp_message\": \"Hi XYZ Ltd, this is an urgent reminder that Invoice #45 for $2,500 is 45 days overdue. We value our 2-year relationship and understand you asked about payment plans last month. To avoid service interruptions or fees, please pay now via [link] or reply to discuss flexible options. Need help? Contact support@company.com or call (555) 123-4567. Thank you for acting quickly.\",\n    \"email_message\": \"<p>Dear XYZ Ltd Team,</p><p>We value our 2-year partnership and want to continue supporting your business success. However, we must urgently bring to your attention that Invoice #45 remains outstanding in the amount of <strong>$2,500</strong> and is now <strong>45 days overdue</strong>.</p><p>We appreciate that you reached out last month to discuss payment plan options and understand there may be challenges impacting timely payment. To prevent further escalation\u2014including potential service interruptions or additional late fees\u2014we urge you to take immediate action to resolve this matter.</p><ul><li><strong>Pay in full online:</strong> <a href=\\\"[Insert payment link]\\\">Click here to pay now</a></li><li><strong>Request a payment plan:</strong> Reply to this email or contact support to discuss flexible arrangements</li></ul><p>Support: <a href=\\\"mailto:support@company.com\\\">support@company.com</a> | (555) 123-4567</p><p>Thank you for your prompt attention to this urgent matter.</p><p>Best regards,<br>Your Account Team</p>\",\n    \"tone\": \"urgent\",\n    \"recommended_channel\": \"both\",\n    \"cta_primary\": \"Settle the balance in full via the provided payment link immediately\",\n    \"cta_secondary\": \"Contact our team to finalize a payment plan that suits your situation\",\n    \"personalization_elements\": [\n      \"Customer name (XYZ Ltd)\",\n      \"Invoice number (#45)\",\n      \"Invoice amount ($2,500)\",\n      \"Overdue duration (45 days)\",\n      \"Reference to 2-year relationship\",\n      \"Acknowledgment of prior payment plan request\",\n      \"Multiple payment options\",\n      \"Support contact information\"\n    ],\n    \"special_offer_included\": true,\n    \"offer_details\": \"Flexible payment plan available upon request\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Message Personalization Agent\",\n    \"timestamp\": \"2024-06-08T16:42:00Z\"\n  }\n}"
+}

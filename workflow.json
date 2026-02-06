@@ -1,0 +1,123 @@
+{
+  "nodes": [
+    {
+      "id": "input_node_manager",
+      "type": "Input",
+      "label": "Payment Reminder Request",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "payment_intelligence_manager",
+      "type": "Agent",
+      "label": "Payment Intelligence Manager",
+      "nodeCategory": "agent",
+      "agent_id": "69859a00e7c5cfd5352dad9a"
+    },
+    {
+      "id": "payment_risk_analyzer",
+      "type": "Agent",
+      "label": "Payment Risk Analyzer",
+      "nodeCategory": "agent",
+      "agent_id": "6985999ee7c5cfd5352dad99"
+    },
+    {
+      "id": "message_personalization_agent",
+      "type": "Agent",
+      "label": "Message Personalization Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698599b976d4fd436bf4b73d"
+    },
+    {
+      "id": "send_time_optimizer",
+      "type": "Agent",
+      "label": "Send-Time Optimizer",
+      "nodeCategory": "agent",
+      "agent_id": "698599dcab4bf65a66ad08e9"
+    },
+    {
+      "id": "input_node_response",
+      "type": "Input",
+      "label": "Customer Response Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "customer_response_handler",
+      "type": "Agent",
+      "label": "Customer Response Handler",
+      "nodeCategory": "agent",
+      "agent_id": "69859a2a7551cb7920ffe935"
+    },
+    {
+      "id": "input_node_insights",
+      "type": "Input",
+      "label": "Analytics Trigger",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "collection_insights_agent",
+      "type": "Agent",
+      "label": "Collection Insights Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69859a4d7551cb7920ffe93c"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "System Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node_manager",
+      "target": "payment_intelligence_manager"
+    },
+    {
+      "source": "payment_intelligence_manager",
+      "target": "payment_risk_analyzer"
+    },
+    {
+      "source": "payment_intelligence_manager",
+      "target": "message_personalization_agent"
+    },
+    {
+      "source": "payment_intelligence_manager",
+      "target": "send_time_optimizer"
+    },
+    {
+      "source": "payment_risk_analyzer",
+      "target": "output_node"
+    },
+    {
+      "source": "message_personalization_agent",
+      "target": "output_node"
+    },
+    {
+      "source": "send_time_optimizer",
+      "target": "output_node"
+    },
+    {
+      "source": "input_node_response",
+      "target": "customer_response_handler"
+    },
+    {
+      "source": "customer_response_handler",
+      "target": "output_node"
+    },
+    {
+      "source": "input_node_insights",
+      "target": "collection_insights_agent"
+    },
+    {
+      "source": "collection_insights_agent",
+      "target": "output_node"
+    }
+  ],
+  "metadata": {
+    "created_at": "2026-02-06T00:00:00Z",
+    "workflow_name": "Payment Reminder Automation System",
+    "total_agents": 6,
+    "manager_pattern": true,
+    "description": "Complete payment reminder automation with manager-subagent pattern and independent response handling and analytics agents"
+  }
+}

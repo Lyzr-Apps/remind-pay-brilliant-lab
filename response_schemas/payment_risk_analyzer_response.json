@@ -1,0 +1,86 @@
+{
+  "agent_name": "Payment Risk Analyzer",
+  "agent_id": "6985999ee7c5cfd5352dad99",
+  "agent_purpose": "payment_risk_analysis",
+  "description": "Analyzes customer payment history and behavioral patterns to assign risk scores and recommend follow-up strategies",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "customer_id": "string",
+      "risk_score": "string",
+      "payment_likelihood_percentage": "number",
+      "days_overdue": "number",
+      "outstanding_amount": "number",
+      "follow_up_priority": "string",
+      "escalation_recommendation": "string",
+      "key_risk_factors": [
+        "string"
+      ],
+      "recommended_actions": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "customer_id": "ABC Corp",
+      "risk_score": "Medium",
+      "payment_likelihood_percentage": 80,
+      "days_overdue": 15,
+      "outstanding_amount": 5000,
+      "follow_up_priority": "High",
+      "escalation_recommendation": "Initiate a personalized reminder, offer flexible payment options if necessary, and monitor for prompt response. Escalate to collections only if payment is not received within 7 days or if customer becomes unresponsive.",
+      "key_risk_factors": [
+        "Invoice overdue by 15 days",
+        "Minor average payment delay (5 days)",
+        "Mostly positive payment history with on-time payments"
+      ],
+      "recommended_actions": [
+        "Send a high-priority payment reminder",
+        "Reach out via phone/email to discuss outstanding invoice",
+        "Monitor communication responsiveness closely",
+        "Prepare to escalate if unresolved after follow-up window"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Payment Risk Analyzer",
+      "timestamp": "2024-07-08T16:55:25Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T07:39:59.030678",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "customer_id": "ABC Corp",
+      "risk_score": "Medium",
+      "payment_likelihood_percentage": 80,
+      "days_overdue": 15,
+      "outstanding_amount": 5000,
+      "follow_up_priority": "High",
+      "escalation_recommendation": "Initiate a personalized reminder, offer flexible payment options if necessary, and monitor for prompt response. Escalate to collections only if payment is not received within 7 days or if customer becomes unresponsive.",
+      "key_risk_factors": [
+        "Invoice overdue by 15 days",
+        "Minor average payment delay (5 days)",
+        "Mostly positive payment history with on-time payments"
+      ],
+      "recommended_actions": [
+        "Send a high-priority payment reminder",
+        "Reach out via phone/email to discuss outstanding invoice",
+        "Monitor communication responsiveness closely",
+        "Prepare to escalate if unresolved after follow-up window"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Payment Risk Analyzer",
+      "timestamp": "2024-07-08T16:55:25Z"
+    }
+  },
+  "test_passed": true
+}

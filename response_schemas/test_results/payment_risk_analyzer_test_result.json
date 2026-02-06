@@ -1,0 +1,37 @@
+{
+  "agent_name": "Payment Risk Analyzer",
+  "agent_id": "6985999ee7c5cfd5352dad99",
+  "test_message": "Analyze payment risk for customer ABC Corp: Invoice $5,000 overdue 15 days, payment history: 3 invoices paid on time in last 6 months, average payment delay: 5 days",
+  "expected_purpose": "Analyzes customer payment patterns and assigns risk scores",
+  "timestamp": "2026-02-06T07:39:59.030076",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "customer_id": "ABC Corp",
+      "risk_score": "Medium",
+      "payment_likelihood_percentage": 80,
+      "days_overdue": 15,
+      "outstanding_amount": 5000,
+      "follow_up_priority": "High",
+      "escalation_recommendation": "Initiate a personalized reminder, offer flexible payment options if necessary, and monitor for prompt response. Escalate to collections only if payment is not received within 7 days or if customer becomes unresponsive.",
+      "key_risk_factors": [
+        "Invoice overdue by 15 days",
+        "Minor average payment delay (5 days)",
+        "Mostly positive payment history with on-time payments"
+      ],
+      "recommended_actions": [
+        "Send a high-priority payment reminder",
+        "Reach out via phone/email to discuss outstanding invoice",
+        "Monitor communication responsiveness closely",
+        "Prepare to escalate if unresolved after follow-up window"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Payment Risk Analyzer",
+      "timestamp": "2024-07-08T16:55:25Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"customer_id\": \"ABC Corp\",\n    \"risk_score\": \"Medium\",\n    \"payment_likelihood_percentage\": 80,\n    \"days_overdue\": 15,\n    \"outstanding_amount\": 5000,\n    \"follow_up_priority\": \"High\",\n    \"escalation_recommendation\": \"Initiate a personalized reminder, offer flexible payment options if necessary, and monitor for prompt response. Escalate to collections only if payment is not received within 7 days or if customer becomes unresponsive.\",\n    \"key_risk_factors\": [\n      \"Invoice overdue by 15 days\",\n      \"Minor average payment delay (5 days)\",\n      \"Mostly positive payment history with on-time payments\"\n    ],\n    \"recommended_actions\": [\n      \"Send a high-priority payment reminder\",\n      \"Reach out via phone/email to discuss outstanding invoice\",\n      \"Monitor communication responsiveness closely\",\n      \"Prepare to escalate if unresolved after follow-up window\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Payment Risk Analyzer\",\n    \"timestamp\": \"2024-07-08T16:55:25Z\"\n  }\n}"
+}

@@ -1,0 +1,94 @@
+{
+  "agent_name": "Send-Time Optimizer",
+  "agent_id": "698599dcab4bf65a66ad08e9",
+  "agent_purpose": "send_time_optimization",
+  "description": "Analyzes customer engagement patterns to determine optimal send times for payment reminders",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "customer_id": "string",
+      "optimal_send_time": "string",
+      "alternative_send_time": "string",
+      "recommended_day_of_week": "string",
+      "recommended_hour_local": "string",
+      "customer_timezone": "string",
+      "send_immediately": "boolean",
+      "confidence_score": "number",
+      "engagement_prediction": {
+        "expected_open_rate": "string",
+        "expected_response_time": "string",
+        "best_channel": "string"
+      },
+      "historical_insights": {
+        "best_performing_day": "string",
+        "best_performing_hour": "string",
+        "average_open_rate": "string"
+      },
+      "reasoning": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "customer_id": "DEF Inc",
+      "optimal_send_time": "2024-06-18T10:45:00-04:00",
+      "alternative_send_time": "2024-06-20T09:15:00-04:00",
+      "recommended_day_of_week": "Tuesday",
+      "recommended_hour_local": "10:45",
+      "customer_timezone": "America/New_York",
+      "send_immediately": false,
+      "confidence_score": 92,
+      "engagement_prediction": {
+        "expected_open_rate": "68%",
+        "expected_response_time": "2.5",
+        "best_channel": "email"
+      },
+      "historical_insights": {
+        "best_performing_day": "Tuesday",
+        "best_performing_hour": "10:45",
+        "average_open_rate": "64%"
+      },
+      "reasoning": "DEF Inc shows the highest engagement on Tuesday and Thursday mornings, with repeated opens around 9:15 AM and 10:45 AM EST. Scheduling the reminder at 10:45 AM on Tuesday aligns with prior high engagement. As a B2B customer, late-morning business hours further maximize the likelihood of prompt attention and response. Thursday morning at 9:15 AM is provided as a flexible alternative based on similar successful open patterns."
+    },
+    "metadata": {
+      "agent_name": "Send-Time Optimizer",
+      "timestamp": "2024-06-12T14:08:00-04:00"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T07:40:29.407601",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "customer_id": "DEF Inc",
+      "optimal_send_time": "2024-06-18T10:45:00-04:00",
+      "alternative_send_time": "2024-06-20T09:15:00-04:00",
+      "recommended_day_of_week": "Tuesday",
+      "recommended_hour_local": "10:45",
+      "customer_timezone": "America/New_York",
+      "send_immediately": false,
+      "confidence_score": 92,
+      "engagement_prediction": {
+        "expected_open_rate": "68%",
+        "expected_response_time": "2.5",
+        "best_channel": "email"
+      },
+      "historical_insights": {
+        "best_performing_day": "Tuesday",
+        "best_performing_hour": "10:45",
+        "average_open_rate": "64%"
+      },
+      "reasoning": "DEF Inc shows the highest engagement on Tuesday and Thursday mornings, with repeated opens around 9:15 AM and 10:45 AM EST. Scheduling the reminder at 10:45 AM on Tuesday aligns with prior high engagement. As a B2B customer, late-morning business hours further maximize the likelihood of prompt attention and response. Thursday morning at 9:15 AM is provided as a flexible alternative based on similar successful open patterns."
+    },
+    "metadata": {
+      "agent_name": "Send-Time Optimizer",
+      "timestamp": "2024-06-12T14:08:00-04:00"
+    }
+  },
+  "test_passed": true
+}

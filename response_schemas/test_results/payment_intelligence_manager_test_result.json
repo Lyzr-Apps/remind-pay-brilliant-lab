@@ -1,0 +1,15 @@
+{
+  "agent_name": "Payment Intelligence Manager",
+  "agent_id": "69859a00e7c5cfd5352dad9a",
+  "test_message": "Process reminders for these invoices: Invoice #1001 - ABC Corp - $5,000 overdue 15 days, Invoice #1002 - XYZ Ltd - $2,500 overdue 45 days, Invoice #1003 - DEF Inc - $10,000 overdue 5 days",
+  "expected_purpose": "Coordinates payment analysis, message generation, and delivery optimization",
+  "timestamp": "2026-02-06T07:39:49.960762",
+  "is_valid_json": false,
+  "validation_errors": [
+    "Response is not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ],
+  "actual_response": {
+    "raw_text": "Agent stuck in recursion, aborting"
+  },
+  "raw_response": "Agent stuck in recursion, aborting"
+}
