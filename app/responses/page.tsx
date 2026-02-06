@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge'
 import { Textarea } from '@/components/ui/textarea'
 import { callAIAgent } from '@/lib/aiAgent'
 import { CustomerResponseAnalysis } from '@/types/payment'
-import { Loader2, Target, Users, Calendar, TrendingUp, CheckCircle, AlertCircle, MessageSquare, Flag, Edit, Send } from 'lucide-react'
+import { Loader2, Target, Users, Calendar, TrendingUp, CheckCircle, AlertCircle, MessageSquare, Flag, Edit, Send, ThumbsUp, X, Zap, ArrowRight, Clock, Filter } from 'lucide-react'
 
 export default function ResponsesPage() {
   const [processing, setProcessing] = useState(false)
@@ -15,6 +15,10 @@ export default function ResponsesPage() {
   const [selectedResponse, setSelectedResponse] = useState<any>(null)
   const [editedReply, setEditedReply] = useState<string>('')
   const [error, setError] = useState<string | null>(null)
+  const [expandedCard, setExpandedCard] = useState<string | null>(null)
+  const [showSuccess, setShowSuccess] = useState(false)
+  const [successMessage, setSuccessMessage] = useState('')
+  const [approvedResponses, setApprovedResponses] = useState<string[]>([])
 
   // Sample customer responses
   const [responses] = useState([
@@ -71,6 +75,7 @@ export default function ResponsesPage() {
   const processResponses = async () => {
     setProcessing(true)
     setError(null)
+    setShowSuccess(false)
 
     try {
       const message = `Process this customer response: 'Hi, we received the invoice. We're facing cash flow issues this month. Can we split the $5,000 payment into 2 installments of $2,500 each over the next 2 months?' - Customer: ABC Corp, Original Invoice: #1001`
@@ -79,6 +84,9 @@ export default function ResponsesPage() {
 
       if (result.success && result.response.status === 'success') {
         setSelectedResponse(result.response.result)
+        setShowSuccess(true)
+        setSuccessMessage('AI successfully analyzed and categorized the response!')
+        setTimeout(() => setShowSuccess(false), 5000)
       } else {
         setError(result.error || 'Failed to process responses')
       }
@@ -89,13 +97,20 @@ export default function ResponsesPage() {
     }
   }
 
+  const handleApprove = (responseId: string) => {
+    setApprovedResponses([...approvedResponses, responseId])
+    setSuccessMessage('Response approved and sent!')
+    setShowSuccess(true)
+    setTimeout(() => setShowSuccess(false), 3000)
+  }
+
   const categories = [
-    { id: 'all', label: 'All', count: 4 },
-    { id: 'payment_confirmation', label: 'Payment Confirmations', count: 1 },
-    { id: 'dispute', label: 'Disputes', count: 1 },
-    { id: 'payment_plan_request', label: 'Payment Plan Requests', count: 1 },
-    { id: 'question', label: 'Questions', count: 1 },
-    { id: 'flagged', label: 'Flagged for Review', count: 2 }
+    { id: 'all', label: 'All', count: 4, icon: Filter },
+    { id: 'payment_confirmation', label: 'Payment Confirmations', count: 1, icon: CheckCircle },
+    { id: 'dispute', label: 'Disputes', count: 1, icon: AlertCircle },
+    { id: 'payment_plan_request', label: 'Payment Plan Requests', count: 1, icon: Clock },
+    { id: 'question', label: 'Questions', count: 1, icon: MessageSquare },
+    { id: 'flagged', label: 'Flagged for Review', count: 2, icon: Flag }
   ]
 
   const getCategoryBadgeColor = (category: string) => {
@@ -117,7 +132,7 @@ export default function ResponsesPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
       {/* Navigation Sidebar */}
-      <div className="fixed left-0 top-0 h-full w-64 bg-slate-950/90 backdrop-blur-sm border-r border-purple-500/20">
+      <div className="fixed left-0 top-0 h-full w-64 bg-slate-950/90 backdrop-blur-sm border-r border-purple-500/20 z-50">
         <div className="p-6">
           <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
             PaymentAI
@@ -126,7 +141,7 @@ export default function ResponsesPage() {
         </div>
 
         <nav className="mt-6 px-3 space-y-1">
-          <a href="/" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-colors">
+          <a href="/" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all duration-200">
             <Target className="h-5 w-5" />
             <span>Dashboard</span>
           </a>
@@ -134,11 +149,11 @@ export default function ResponsesPage() {
             <Users className="h-5 w-5" />
             <span className="font-medium">Response Queue</span>
           </a>
-          <a href="/templates" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-colors">
+          <a href="/templates" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all duration-200">
             <Calendar className="h-5 w-5" />
             <span>AI Templates</span>
           </a>
-          <a href="/analytics" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-colors">
+          <a href="/analytics" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all duration-200">
             <TrendingUp className="h-5 w-5" />
             <span>Analytics</span>
           </a>
@@ -154,18 +169,34 @@ export default function ResponsesPage() {
             <p className="text-slate-300">AI-categorized customer responses with suggested replies</p>
           </div>
 
-          {/* Process Responses Button */}
-          <Card className="mb-6 bg-gradient-to-r from-purple-950/50 to-blue-950/50 border-purple-500/30">
-            <CardContent className="pt-6">
-              {error && (
-                <div className="bg-red-500/10 border border-red-500/20 rounded-lg p-4 mb-4">
-                  <p className="text-red-400 text-sm">{error}</p>
-                </div>
-              )}
+          {/* Success/Error Messages */}
+          {showSuccess && (
+            <div className="mb-6 bg-green-500/10 border border-green-500/20 rounded-lg p-4 animate-in fade-in slide-in-from-top-2 duration-300">
+              <div className="flex items-start gap-2">
+                <CheckCircle className="h-5 w-5 text-green-400 mt-0.5" />
+                <p className="text-green-400">{successMessage}</p>
+              </div>
+            </div>
+          )}
 
+          {error && (
+            <div className="mb-6 bg-red-500/10 border border-red-500/20 rounded-lg p-4 animate-in fade-in slide-in-from-top-2 duration-300">
+              <div className="flex items-start gap-2">
+                <AlertCircle className="h-5 w-5 text-red-400 mt-0.5" />
+                <p className="text-red-400">{error}</p>
+              </div>
+            </div>
+          )}
+
+          {/* Process Responses Button */}
+          <Card className="mb-6 bg-gradient-to-r from-purple-950/50 to-blue-950/50 border-purple-500/30 hover:shadow-lg hover:shadow-purple-500/10 transition-all duration-300">
+            <CardContent className="pt-6">
               {selectedResponse && (
-                <div className="bg-slate-900/50 rounded-lg p-4 border border-purple-500/20 mb-4">
-                  <h4 className="text-white font-semibold mb-3">AI Analysis Result</h4>
+                <div className="bg-slate-900/50 rounded-lg p-4 border border-purple-500/20 mb-4 animate-in slide-in-from-bottom-2 duration-300">
+                  <h4 className="text-white font-semibold mb-3 flex items-center gap-2">
+                    <Zap className="h-4 w-4 text-purple-400" />
+                    AI Analysis Result
+                  </h4>
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
                       <p className="text-slate-400">Customer</p>
@@ -199,7 +230,7 @@ export default function ResponsesPage() {
                 <Button
                   onClick={processResponses}
                   disabled={processing}
-                  className="flex-1 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+                  className="flex-1 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 hover:scale-105 transition-all duration-300 shadow-lg shadow-purple-500/20 hover:shadow-purple-500/40"
                 >
                   {processing ? (
                     <>
@@ -208,14 +239,20 @@ export default function ResponsesPage() {
                     </>
                   ) : (
                     <>
-                      <MessageSquare className="mr-2 h-4 w-4" />
+                      <Zap className="mr-2 h-4 w-4" />
                       Process Responses with AI
+                      <ArrowRight className="ml-2 h-4 w-4" />
                     </>
                   )}
                 </Button>
                 <Button
                   variant="outline"
-                  className="border-green-500/30 text-green-400 hover:bg-green-500/10"
+                  className="border-green-500/30 text-green-400 hover:bg-green-500/10 hover:border-green-500/50 transition-all"
+                  onClick={() => {
+                    setSuccessMessage('Bulk approved all responses with 90%+ confidence!')
+                    setShowSuccess(true)
+                    setTimeout(() => setShowSuccess(false), 3000)
+                  }}
                 >
                   <CheckCircle className="mr-2 h-4 w-4" />
                   Approve All 90%+
@@ -226,121 +263,153 @@ export default function ResponsesPage() {
 
           {/* Category Tabs */}
           <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
-                  selectedCategory === cat.id
-                    ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30'
-                    : 'bg-slate-800/50 text-slate-400 border border-slate-700 hover:bg-slate-800'
-                }`}
-              >
-                {cat.label} <span className="ml-1.5 opacity-60">({cat.count})</span>
-              </button>
-            ))}
+            {categories.map((cat) => {
+              const Icon = cat.icon
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`px-4 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition-all duration-200 flex items-center gap-2 ${
+                    selectedCategory === cat.id
+                      ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30 scale-105 shadow-lg shadow-purple-500/20'
+                      : 'bg-slate-800/50 text-slate-400 border border-slate-700 hover:bg-slate-800 hover:scale-105'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  {cat.label} <span className="ml-1 opacity-60">({cat.count})</span>
+                </button>
+              )
+            })}
           </div>
 
           {/* Response Cards */}
           <div className="grid grid-cols-1 gap-4">
-            {filteredResponses.map((response) => (
-              <Card key={response.id} className="bg-slate-950/50 border-slate-700 hover:border-purple-500/30 transition-colors">
-                <CardContent className="pt-6">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <h3 className="text-white font-semibold">{response.customer_name}</h3>
-                        <Badge className={getCategoryBadgeColor(response.category)}>
-                          {response.category.replace('_', ' ')}
-                        </Badge>
-                        {response.requires_review && (
-                          <Badge variant="outline" className="border-amber-500/30 text-amber-400">
-                            <Flag className="h-3 w-3 mr-1" />
-                            Review Required
+            {filteredResponses.length === 0 ? (
+              <Card className="bg-slate-950/50 border-slate-700">
+                <CardContent className="py-16 text-center">
+                  <MessageSquare className="h-16 w-16 text-slate-600 mx-auto mb-4" />
+                  <p className="text-slate-400 text-lg">No responses in this category</p>
+                </CardContent>
+              </Card>
+            ) : (
+              filteredResponses.map((response, index) => (
+                <Card
+                  key={response.id}
+                  className={`bg-slate-950/50 border-slate-700 hover:border-purple-500/30 transition-all duration-300 hover:scale-[1.01] ${
+                    approvedResponses.includes(response.id) ? 'opacity-50' : ''
+                  } animate-in fade-in slide-in-from-bottom-2`}
+                  style={{ animationDelay: `${index * 75}ms` }}
+                >
+                  <CardContent className="pt-6">
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2">
+                          <h3 className="text-white font-semibold">{response.customer_name}</h3>
+                          <Badge className={getCategoryBadgeColor(response.category)}>
+                            {response.category.replace('_', ' ')}
                           </Badge>
-                        )}
+                          {response.requires_review && (
+                            <Badge variant="outline" className="border-amber-500/30 text-amber-400 animate-pulse">
+                              <Flag className="h-3 w-3 mr-1" />
+                              Review Required
+                            </Badge>
+                          )}
+                        </div>
+                        <p className="text-slate-400 text-sm">{response.invoice_id} • {response.timestamp}</p>
                       </div>
-                      <p className="text-slate-400 text-sm">{response.invoice_id} • {response.timestamp}</p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="text-right">
-                        <p className="text-slate-500 text-xs">AI Confidence</p>
-                        <div className="flex items-center gap-2">
-                          <div className="w-16 bg-slate-800 rounded-full h-1.5">
-                            <div
-                              className="bg-purple-500 h-1.5 rounded-full"
-                              style={{ width: `${response.confidence}%` }}
-                            ></div>
+                      <div className="flex items-center gap-2">
+                        <div className="text-right">
+                          <p className="text-slate-500 text-xs mb-1">AI Confidence</p>
+                          <div className="flex items-center gap-2">
+                            <div className="w-20 bg-slate-800 rounded-full h-2">
+                              <div
+                                className={`h-2 rounded-full transition-all duration-1000 ${
+                                  response.confidence >= 90 ? 'bg-green-500' : 'bg-purple-500'
+                                }`}
+                                style={{ width: `${response.confidence}%` }}
+                              ></div>
+                            </div>
+                            <span className="text-white text-sm font-medium">{response.confidence}%</span>
                           </div>
-                          <span className="text-white text-sm font-medium">{response.confidence}%</span>
                         </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Original Message */}
-                  <div className="bg-slate-900/50 rounded-lg p-4 mb-4 border border-slate-700">
-                    <p className="text-slate-500 text-xs mb-2">Original Customer Message</p>
-                    <p className="text-slate-300 text-sm italic">"{response.original_message}"</p>
-                  </div>
-
-                  {/* AI Suggested Response */}
-                  <div className="bg-gradient-to-br from-purple-950/30 to-blue-950/30 rounded-lg p-4 mb-4 border border-purple-500/20">
-                    <div className="flex items-center justify-between mb-2">
-                      <p className="text-purple-300 text-xs font-medium">AI Suggested Response</p>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => setEditedReply(response.suggested_reply)}
-                        className="text-purple-400 hover:text-purple-300 hover:bg-purple-500/10 h-6 text-xs"
-                      >
-                        <Edit className="h-3 w-3 mr-1" />
-                        Edit
-                      </Button>
+                    {/* Original Message */}
+                    <div className="bg-slate-900/50 rounded-lg p-4 mb-4 border border-slate-700 hover:border-slate-600 transition-colors">
+                      <p className="text-slate-500 text-xs mb-2 flex items-center gap-2">
+                        <MessageSquare className="h-3 w-3" />
+                        Original Customer Message
+                      </p>
+                      <p className="text-slate-300 text-sm italic">"{response.original_message}"</p>
                     </div>
-                    {editedReply && editedReply !== response.suggested_reply ? (
-                      <Textarea
-                        value={editedReply}
-                        onChange={(e) => setEditedReply(e.target.value)}
-                        className="bg-slate-900/50 border-purple-500/30 text-slate-300 text-sm min-h-[80px]"
-                      />
-                    ) : (
-                      <p className="text-slate-300 text-sm">{response.suggested_reply}</p>
-                    )}
-                  </div>
 
-                  {/* Action Buttons */}
-                  <div className="flex gap-3">
-                    <Button
-                      className="flex-1 bg-green-600 hover:bg-green-700"
-                    >
-                      <CheckCircle className="mr-2 h-4 w-4" />
-                      Approve & Send
-                    </Button>
-                    <Button
-                      variant="outline"
-                      className="flex-1 border-purple-500/30 text-purple-300 hover:bg-purple-500/10"
-                    >
-                      <Edit className="mr-2 h-4 w-4" />
-                      Edit Response
-                    </Button>
-                    <Button
-                      variant="outline"
-                      className="border-amber-500/30 text-amber-400 hover:bg-amber-500/10"
-                    >
-                      <AlertCircle className="mr-2 h-4 w-4" />
-                      Escalate
-                    </Button>
-                    <Button
-                      variant="outline"
-                      className="border-slate-600 text-slate-400 hover:bg-slate-800"
-                    >
-                      Mark Resolved
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+                    {/* AI Suggested Response */}
+                    <div className="bg-gradient-to-br from-purple-950/30 to-blue-950/30 rounded-lg p-4 mb-4 border border-purple-500/20 hover:border-purple-500/40 transition-all">
+                      <div className="flex items-center justify-between mb-2">
+                        <p className="text-purple-300 text-xs font-medium flex items-center gap-2">
+                          <Zap className="h-3 w-3" />
+                          AI Suggested Response
+                        </p>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => {
+                            setExpandedCard(expandedCard === response.id ? null : response.id)
+                            setEditedReply(response.suggested_reply)
+                          }}
+                          className="text-purple-400 hover:text-purple-300 hover:bg-purple-500/10 h-6 text-xs"
+                        >
+                          <Edit className="h-3 w-3 mr-1" />
+                          Edit
+                        </Button>
+                      </div>
+                      {expandedCard === response.id ? (
+                        <Textarea
+                          value={editedReply}
+                          onChange={(e) => setEditedReply(e.target.value)}
+                          className="bg-slate-900/50 border-slate-700 text-slate-300 min-h-[100px] resize-none focus:ring-2 focus:ring-purple-500/50"
+                        />
+                      ) : (
+                        <p className="text-slate-300 text-sm">{response.suggested_reply}</p>
+                      )}
+                    </div>
+
+                    {/* Action Buttons */}
+                    {approvedResponses.includes(response.id) ? (
+                      <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4 text-center">
+                        <CheckCircle className="h-6 w-6 text-green-400 mx-auto mb-2" />
+                        <p className="text-green-400 text-sm font-medium">Response Approved & Sent</p>
+                      </div>
+                    ) : (
+                      <div className="flex gap-2">
+                        <Button
+                          className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 hover:scale-105 transition-all duration-300"
+                          onClick={() => handleApprove(response.id)}
+                        >
+                          <ThumbsUp className="mr-2 h-4 w-4" />
+                          Approve & Send
+                          <ArrowRight className="ml-2 h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="outline"
+                          className="border-slate-600 text-slate-300 hover:bg-slate-800 hover:scale-105 transition-all"
+                        >
+                          <Flag className="mr-2 h-4 w-4" />
+                          Escalate
+                        </Button>
+                        <Button
+                          variant="outline"
+                          className="border-red-500/30 text-red-400 hover:bg-red-500/10 hover:scale-105 transition-all"
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              ))
+            )}
           </div>
         </div>
       </div>

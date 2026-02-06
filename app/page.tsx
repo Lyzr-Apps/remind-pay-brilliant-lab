@@ -1,17 +1,26 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { callAIAgent } from '@/lib/aiAgent'
 import { PaymentRiskAnalysis, Invoice } from '@/types/payment'
-import { Loader2, AlertTriangle, TrendingUp, Calendar, CheckCircle, XCircle, Clock, DollarSign, Users, Target } from 'lucide-react'
+import { Loader2, AlertTriangle, TrendingUp, Calendar, CheckCircle, XCircle, Clock, DollarSign, Users, Target, Zap, ArrowRight, RefreshCw, Filter, Search, ChevronDown } from 'lucide-react'
 
 export default function Home() {
   const [processing, setProcessing] = useState(false)
   const [aiInsights, setAiInsights] = useState<any>(null)
   const [error, setError] = useState<string | null>(null)
+  const [selectedInvoice, setSelectedInvoice] = useState<string | null>(null)
+  const [filterRisk, setFilterRisk] = useState<string>('all')
+  const [searchTerm, setSearchTerm] = useState('')
+  const [showSuccess, setShowSuccess] = useState(false)
+  const [animateStats, setAnimateStats] = useState(false)
+
+  useEffect(() => {
+    setAnimateStats(true)
+  }, [])
 
   // Sample priority invoices data
   const [priorityInvoices] = useState<Invoice[]>([
@@ -83,6 +92,7 @@ export default function Home() {
   const processReminders = async () => {
     setProcessing(true)
     setError(null)
+    setShowSuccess(false)
 
     try {
       const message = `Analyze payment risk for customer ABC Corp: Invoice $5,000 overdue 15 days, payment history: 3 invoices paid on time in last 6 months, average payment delay: 5 days`
@@ -91,6 +101,8 @@ export default function Home() {
 
       if (result.success && result.response.status === 'success') {
         setAiInsights(result.response.result)
+        setShowSuccess(true)
+        setTimeout(() => setShowSuccess(false), 5000)
       } else {
         setError(result.error || 'Failed to process reminders')
       }
@@ -100,6 +112,13 @@ export default function Home() {
       setProcessing(false)
     }
   }
+
+  const filteredInvoices = priorityInvoices.filter(invoice => {
+    const matchesRisk = filterRisk === 'all' || invoice.risk_score === filterRisk
+    const matchesSearch = invoice.customer_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                          invoice.id.toLowerCase().includes(searchTerm.toLowerCase())
+    return matchesRisk && matchesSearch
+  })
 
   const getRiskColor = (risk: string) => {
     switch (risk) {
@@ -159,46 +178,66 @@ export default function Home() {
           </div>
 
           {/* AI Insights Banner */}
-          <Card className="mb-8 bg-gradient-to-r from-purple-950/50 to-blue-950/50 border-purple-500/30 shadow-lg shadow-purple-500/10">
+          <Card className="mb-8 bg-gradient-to-r from-purple-950/50 to-blue-950/50 border-purple-500/30 shadow-lg shadow-purple-500/10 hover:shadow-purple-500/20 transition-all duration-300">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-white">
                 <div className="h-2 w-2 bg-purple-400 rounded-full animate-pulse"></div>
                 AI Insights
+                <Zap className="h-4 w-4 text-purple-400 ml-auto" />
               </CardTitle>
             </CardHeader>
             <CardContent>
               {error && (
-                <div className="bg-red-500/10 border border-red-500/20 rounded-lg p-4 mb-4">
-                  <p className="text-red-400 text-sm">{error}</p>
+                <div className="bg-red-500/10 border border-red-500/20 rounded-lg p-4 mb-4 animate-in fade-in slide-in-from-top-2 duration-300">
+                  <div className="flex items-start gap-2">
+                    <AlertTriangle className="h-4 w-4 text-red-400 mt-0.5" />
+                    <p className="text-red-400 text-sm">{error}</p>
+                  </div>
+                </div>
+              )}
+
+              {showSuccess && (
+                <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4 mb-4 animate-in fade-in slide-in-from-top-2 duration-300">
+                  <div className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-400 mt-0.5" />
+                    <p className="text-green-400 text-sm">AI analysis completed successfully!</p>
+                  </div>
                 </div>
               )}
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                <div className="bg-slate-900/50 rounded-lg p-4 border border-green-500/20">
+                <div className={`bg-slate-900/50 rounded-lg p-4 border border-green-500/20 cursor-pointer hover:bg-slate-900/70 hover:border-green-500/40 hover:scale-105 transition-all duration-300 ${animateStats ? 'animate-in fade-in slide-in-from-bottom-4' : ''}`}>
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-slate-400 text-sm">Predicted Collection Rate</p>
                       <p className="text-3xl font-bold text-green-400 mt-1">72%</p>
+                      <div className="w-full bg-slate-800 rounded-full h-1.5 mt-2">
+                        <div className="bg-green-500 h-1.5 rounded-full" style={{ width: '72%' }}></div>
+                      </div>
                     </div>
                     <TrendingUp className="h-8 w-8 text-green-400" />
                   </div>
                 </div>
 
-                <div className="bg-slate-900/50 rounded-lg p-4 border border-amber-500/20">
+                <div className={`bg-slate-900/50 rounded-lg p-4 border border-amber-500/20 cursor-pointer hover:bg-slate-900/70 hover:border-amber-500/40 hover:scale-105 transition-all duration-300 ${animateStats ? 'animate-in fade-in slide-in-from-bottom-4 delay-75' : ''}`}>
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-slate-400 text-sm">High-Risk Alerts</p>
                       <p className="text-3xl font-bold text-amber-400 mt-1">3</p>
+                      <p className="text-xs text-amber-400/70 mt-1">Requires attention</p>
                     </div>
-                    <AlertTriangle className="h-8 w-8 text-amber-400" />
+                    <AlertTriangle className="h-8 w-8 text-amber-400 animate-pulse" />
                   </div>
                 </div>
 
-                <div className="bg-slate-900/50 rounded-lg p-4 border border-blue-500/20">
+                <div className={`bg-slate-900/50 rounded-lg p-4 border border-blue-500/20 cursor-pointer hover:bg-slate-900/70 hover:border-blue-500/40 hover:scale-105 transition-all duration-300 ${animateStats ? 'animate-in fade-in slide-in-from-bottom-4 delay-150' : ''}`}>
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-slate-400 text-sm">AI Confidence</p>
                       <p className="text-3xl font-bold text-blue-400 mt-1">87%</p>
+                      <div className="w-full bg-slate-800 rounded-full h-1.5 mt-2">
+                        <div className="bg-blue-500 h-1.5 rounded-full" style={{ width: '87%' }}></div>
+                      </div>
                     </div>
                     <CheckCircle className="h-8 w-8 text-blue-400" />
                   </div>
@@ -231,7 +270,7 @@ export default function Home() {
               <Button
                 onClick={processReminders}
                 disabled={processing}
-                className="w-full mt-4 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+                className="w-full mt-4 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 hover:scale-105 transition-all duration-300 shadow-lg shadow-purple-500/20 hover:shadow-purple-500/40"
               >
                 {processing ? (
                   <>
@@ -239,7 +278,11 @@ export default function Home() {
                     AI Processing...
                   </>
                 ) : (
-                  'Process Reminders with AI'
+                  <>
+                    <Zap className="mr-2 h-4 w-4" />
+                    Process Reminders with AI
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </>
                 )}
               </Button>
             </CardContent>
@@ -251,14 +294,64 @@ export default function Home() {
             <div className="lg:col-span-2">
               <Card className="bg-slate-950/50 border-slate-700 h-full">
                 <CardHeader>
-                  <CardTitle className="text-white">Priority Invoice Queue</CardTitle>
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-white">Priority Invoice Queue</CardTitle>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setAnimateStats(!animateStats)}
+                      className="text-purple-400 hover:text-purple-300 hover:bg-purple-500/10"
+                    >
+                      <RefreshCw className="h-4 w-4" />
+                    </Button>
+                  </div>
                 </CardHeader>
                 <CardContent>
+                  {/* Search and Filter Bar */}
+                  <div className="flex flex-col sm:flex-row gap-3 mb-4">
+                    <div className="relative flex-1">
+                      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400" />
+                      <input
+                        type="text"
+                        placeholder="Search customers or invoice ID..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        className="w-full pl-10 pr-4 py-2 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 transition-all"
+                      />
+                    </div>
+                    <div className="relative">
+                      <select
+                        value={filterRisk}
+                        onChange={(e) => setFilterRisk(e.target.value)}
+                        className="appearance-none pl-10 pr-10 py-2 bg-slate-900/50 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 transition-all cursor-pointer"
+                      >
+                        <option value="all">All Risk Levels</option>
+                        <option value="High">High Risk</option>
+                        <option value="Medium">Medium Risk</option>
+                        <option value="Low">Low Risk</option>
+                      </select>
+                      <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+                      <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+                    </div>
+                  </div>
+
                   <div className="space-y-3">
-                    {priorityInvoices.map((invoice) => (
+                    {filteredInvoices.length === 0 ? (
+                      <div className="text-center py-12">
+                        <AlertTriangle className="h-12 w-12 text-slate-600 mx-auto mb-3" />
+                        <p className="text-slate-400">No invoices found matching your criteria</p>
+                      </div>
+                    ) : (
+                      filteredInvoices.map((invoice, index) => (
                       <div
                         key={invoice.id}
-                        className="bg-slate-900/50 rounded-lg p-4 border border-slate-700 hover:border-purple-500/30 transition-colors"
+                        onClick={() => setSelectedInvoice(selectedInvoice === invoice.id ? null : invoice.id)}
+                        className={`bg-slate-900/50 rounded-lg p-4 border cursor-pointer transition-all duration-300 hover:scale-[1.02] ${
+                          selectedInvoice === invoice.id
+                            ? 'border-purple-500/50 shadow-lg shadow-purple-500/10'
+                            : 'border-slate-700 hover:border-purple-500/30'
+                        } animate-in fade-in slide-in-from-bottom-2`}
+                        style={{ animationDelay: `${index * 50}ms` }}
                       >
                         <div className="flex items-start justify-between mb-3">
                           <div>
@@ -305,12 +398,45 @@ export default function Home() {
 
                         <div className="flex items-center justify-between pt-3 border-t border-slate-700">
                           <p className="text-slate-400 text-sm">{invoice.recommended_action}</p>
-                          <Button size="sm" variant="outline" className="border-purple-500/30 text-purple-300 hover:bg-purple-500/10">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              // Handle action
+                            }}
+                            className="border-purple-500/30 text-purple-300 hover:bg-purple-500/10 hover:border-purple-500/50 transition-all"
+                          >
                             Take Action
+                            <ArrowRight className="ml-1 h-3 w-3" />
                           </Button>
                         </div>
+
+                        {/* Expanded Details */}
+                        {selectedInvoice === invoice.id && (
+                          <div className="mt-4 pt-4 border-t border-slate-700 animate-in slide-in-from-top-2 duration-300">
+                            <div className="grid grid-cols-2 gap-3">
+                              <div className="bg-slate-800/50 rounded p-3">
+                                <p className="text-slate-500 text-xs mb-1">Last Contact</p>
+                                <p className="text-white text-sm">{invoice.last_contact}</p>
+                              </div>
+                              <div className="bg-slate-800/50 rounded p-3">
+                                <p className="text-slate-500 text-xs mb-1">Priority Level</p>
+                                <p className="text-white text-sm">{invoice.risk_score === 'High' ? 'Urgent' : invoice.risk_score === 'Medium' ? 'Standard' : 'Low'}</p>
+                              </div>
+                            </div>
+                            <div className="flex gap-2 mt-3">
+                              <Button size="sm" className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700">
+                                Send Reminder Now
+                              </Button>
+                              <Button size="sm" variant="outline" className="border-slate-600 text-slate-300 hover:bg-slate-800">
+                                Schedule for Later
+                              </Button>
+                            </div>
+                          </div>
+                        )}
                       </div>
-                    ))}
+                    )))}
                   </div>
                 </CardContent>
               </Card>
